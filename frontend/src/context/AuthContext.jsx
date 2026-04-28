@@ -49,11 +49,14 @@ export function AuthProvider({ children }) {
   };
 
   const requestOtp = async ({ phone, name, email }) => {
+    console.log("Requesting OTP for:", phone);
     const res = await api.post("/auth/request-otp", { phone, name, email });
+    console.log("OTP Request Response:", res.data);
     return res.data;
   };
 
   const verifyOtp = async ({ phone, otp }) => {
+    console.log("Verifying OTP for:", phone, "with code:", otp);
     const res = await api.post("/auth/verify-otp", { phone, otp });
     return persistSession(res.data).user;
   };
